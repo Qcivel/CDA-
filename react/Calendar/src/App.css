@@ -1,0 +1,30 @@
+
+.grid-7{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.grid-7 div{
+  width: 50px;
+  height: 50px;
+}
+
+.days{
+  margin: 3px;
+  
+}
+
+.mounth{
+  background-color: orange;
+  font-size: 1.5em;
+  height: 30px;
+}
+
+.backgroundOrange:hover{
+  background-color: orange;
+}
+
+.grid-7.days :nth-child(n){
+  border: solid rgb(201, 201, 201) 1px;
+
+}
