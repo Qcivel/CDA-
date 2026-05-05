@@ -1,0 +1,22 @@
+services:
+  web:
+    container_name: nginx-compose
+    image: nginx:latest
+    ports:
+      - 8080:80
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+  db:
+    container_name: mysql-compose
+    image: mysql:latest
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_USER: quentin
+      MYSQL_PASSWORD: password
+      MYSQL_ALLOW_EMPTY_PASSWORD: true     
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

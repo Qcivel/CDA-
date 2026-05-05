@@ -1,0 +1,36 @@
+services:
+  wordpress:
+    image: wordpress
+    container_name: wordpress
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: user
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - app-network
+  db:
+    image: mysql:8.0
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment :
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: user
+      MYSQL_PASSWORD: root
+      # MYSQL_RANDOM_ROOT_PASSWORD: '1'
+      MYSQL_ALLOW_EMPTY_PASSWORD: true
+    volumes:
+      - db:/var/lib/mysql
+    networks:
+      - app-network
+volumes:
+  wordpress:
+  db:
+networks:
+  app-network:
+    driver: bridge
